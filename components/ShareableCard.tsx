@@ -15,15 +15,18 @@ const ShareableCard = forwardRef<View, ShareableCardProps>(({ quote }, ref) => {
 
   return (
     <View ref={ref} style={styles.container} collapsable={false}>
-      {/* Topic-specific background */}
+      {/* Multi-layer abstract background */}
+      {background.layers.map((layer, i) => (
+        <LinearGradient
+          key={i}
+          colors={layer.colors as [string, string, ...string[]]}
+          start={layer.start}
+          end={layer.end}
+          style={StyleSheet.absoluteFill}
+        />
+      ))}
       <LinearGradient
-        colors={background.colors}
-        start={background.start}
-        end={background.end}
-        style={StyleSheet.absoluteFill}
-      />
-      <LinearGradient
-        colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.5)']}
+        colors={['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.4)']}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
         style={StyleSheet.absoluteFill}

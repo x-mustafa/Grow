@@ -59,25 +59,21 @@ export default function WisdomCard({
 
   return (
     <View style={[styles.container, { height }]}>
-      {/* Layer 1: Topic-specific multi-stop gradient */}
+      {/* Multi-layer abstract background */}
+      {background.layers.map((layer, i) => (
+        <LinearGradient
+          key={i}
+          colors={layer.colors as [string, string, ...string[]]}
+          start={layer.start}
+          end={layer.end}
+          style={StyleSheet.absoluteFill}
+        />
+      ))}
+      {/* Readability overlay */}
       <LinearGradient
-        colors={background.colors}
-        start={background.start}
-        end={background.end}
-        style={StyleSheet.absoluteFill}
-      />
-      {/* Layer 2: Dark overlay for readability */}
-      <LinearGradient
-        colors={['rgba(0,0,0,0.2)', 'rgba(0,0,0,0.4)', 'rgba(0,0,0,0.7)']}
+        colors={['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.15)', 'rgba(0,0,0,0.45)']}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      {/* Layer 3: Subtle accent tint */}
-      <LinearGradient
-        colors={[background.colors[1] + '20', 'transparent']}
-        start={{ x: 0, y: 0.2 }}
-        end={{ x: 1, y: 0.8 }}
         style={StyleSheet.absoluteFill}
       />
 
